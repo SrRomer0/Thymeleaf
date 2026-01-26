@@ -6,6 +6,7 @@ package es.etg.daw.dawes.thym.productos.infraestructure.web.enums;
 public enum ThymView {
 
     PRODUCT_LIST("productos-lista"),
+    PRODUCT_LIST_PDF("pdf/productos-lista"),
     PRODUCT_FORM("productos-formulario"),
     PRODUCT_DETAIL("productos-detalle"),
     PRODUCT_CREATED("productos-creado"),
