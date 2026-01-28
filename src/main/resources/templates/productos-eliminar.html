@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{product.form.delete.page.title=}">Título por defecto</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+    <h1 th:text="#{product.form.delete.title}">ELIMINAR PRODUCTO</h1>
+
+    <div class="table-container">
+        <form th:action="@{/web/productos/eliminar}" th:object="${producto}" method="POST">
+            <div>
+                <label th:text="#{product.form.delete.label.id}">Id del Producto:</label>
+                <input type="number" th:field="*{id}" required>
+            </div>
+            <br>
+
+            <br>
+            <button type="submit" th:action="@{/web/productos/{id}/borrar(id=${producto.id})}" method="POST">Eliminar Producto</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

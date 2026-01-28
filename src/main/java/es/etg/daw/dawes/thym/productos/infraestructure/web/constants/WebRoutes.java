@@ -7,4 +7,5 @@ public interface WebRoutes {
     public static final String PRODUCTOS_BASE = "/web/productos";
     public static final String PRODUCTOS_NUEVO = "/web/productos/nuevo";
     public static final String PRODUCTOS_PDF = "/web/productos/pdf";
+    public static final String PRODUCTOS_ELIMINAR = "/web/productos/eliminar";
 }

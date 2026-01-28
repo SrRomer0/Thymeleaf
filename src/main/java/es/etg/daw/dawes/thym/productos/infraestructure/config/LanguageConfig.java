@@ -13,7 +13,7 @@ import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 @Configuration
 public class LanguageConfig implements WebMvcConfigurer {
 
-    public static final String IDIOMA = "es";
+    public static final String IDIOMA = "es, ES";
     public static final String PARAMETRO = "lang";
 
     /**

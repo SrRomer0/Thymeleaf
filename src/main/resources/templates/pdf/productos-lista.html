@@ -8,37 +8,37 @@
     <title>Listado de Productos</title>
     <style>
         body {
-            background-color: #121212;
+            background-color: #eeeeee;
             /* Fondo oscuro profundo */
-            color: #eeeeee;
+            color: #121212;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             padding: 40px;
         }
 
         h1 {
-            color: #ffcc00;
+            color: #000000;
             /* Amarillo dorado */
             text-transform: uppercase;
             letter-spacing: 2px;
-            border-left: 5px solid #ffcc00;
+            border-left: 5px solid #757470;
             padding-left: 15px;
         }
 
         .table-container {
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(78, 78, 78, 0.5);
             border: 1px solid #333;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background-color: #1e1e1e;
+            background-color: #ffffff;
         }
 
         thead {
-            background-color: #ffcc00;
+            background-color: #a3a3a3;
         }
 
         th {
@@ -54,11 +54,11 @@
         td {
             padding: 12px 15px;
             border-bottom: 1px solid #333;
-            color: #ccc;
+            color: #444444;
         }
 
         td:first-child {
-            color: #ffcc00;
+            color: #757470;
             font-weight: bold;
         }
     </style>
@@ -81,7 +81,7 @@
                 <tr th:each="p : ${productos}">
                     <td th:text="${p.id}">1</td>
                     <td th:text="${p.nombre}">Producto Ejemplo</td>
-                    <td th:text="${p.precio}">0.00</td>
+                    <td th:text="${#numbers.formatCurrency(p.precio)}">0.00</td>
                 </tr>
             </tbody>
         </table>

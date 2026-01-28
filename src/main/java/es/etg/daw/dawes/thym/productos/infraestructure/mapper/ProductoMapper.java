@@ -23,6 +23,6 @@ public class ProductoMapper {
     }
     
     public static ProductoRequest toRequest(Producto p) {
-        return new ProductoRequest(p.getNombre(), p.getPrecio(), 1);
+        return new ProductoRequest(p.getId().getValue(), p.getNombre(), p.getPrecio(), 1);
     }
 }

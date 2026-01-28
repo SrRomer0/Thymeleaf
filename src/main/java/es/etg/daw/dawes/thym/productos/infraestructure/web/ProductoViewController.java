@@ -6,7 +6,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.thymeleaf.TemplateEngine;
@@ -15,8 +17,10 @@ import org.xhtmlrenderer.pdf.ITextRenderer;
 
 import es.etg.daw.dawes.thym.productos.application.command.CreateProductoCommand;
 import es.etg.daw.dawes.thym.productos.application.service.CreateProductoService;
+import es.etg.daw.dawes.thym.productos.application.service.DeleteProductoService;
 import es.etg.daw.dawes.thym.productos.application.service.FindProductoService;
 import es.etg.daw.dawes.thym.productos.domain.model.producto.Producto;
+import es.etg.daw.dawes.thym.productos.domain.model.producto.ProductoId;
 import es.etg.daw.dawes.thym.productos.infraestructure.web.constants.WebRoutes;
 import es.etg.daw.dawes.thym.productos.infraestructure.web.enums.ModelAttribute;
 import es.etg.daw.dawes.thym.productos.infraestructure.web.enums.ThymView;
@@ -28,9 +32,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 //@RequestMapping(WebRoutes.PRODUCTOS_BASE)
 public class ProductoViewController {
-    
+
     private final FindProductoService findProductoService;
     private final CreateProductoService createProductoService;
+    private final DeleteProductoService deleteProductoService;
     private final TemplateEngine templateEngine; // Motor de Thymeleaf
 
 
@@ -49,7 +54,7 @@ public class ProductoViewController {
         // Agrego un atributo con el nombre "producto" y con los datos vacíos, este producto se rellenará con los datos de la vista.
         // es necesario que producto tenga el constructor vacío: @NoArgsConstructor
         model.addAttribute(ModelAttribute.SINGLE_PRODUCT.getName(), new Producto());
-        
+
         return ThymView.PRODUCT_FORM.getPath(); //Devuelvo la vista que carga el formulario
     }
 
@@ -63,7 +68,25 @@ public class ProductoViewController {
 
         return ThymView.PRODUCT_CREATED.getPath();
     }
-    
+
+    // Carga la vista del formulario http://localhost:8082/web/productos/eliminar
+    @GetMapping(WebRoutes.PRODUCTOS_ELIMINAR)
+    public String formularioDelete(Model model) {
+
+        // Agrego un atributo con el nombre "producto" y con los datos vacíos, este producto se rellenará con los datos de la vista.
+        // es necesario que producto tenga el constructor vacío: @NoArgsConstructor
+        model.addAttribute(ModelAttribute.SINGLE_PRODUCT.getName(), new Producto());
+
+        return ThymView.PRODUCT_FORM_DELETE.getPath(); //Devuelvo la vista que carga el formulario
+    }
+
+    // Este método elimina un producto
+    @PostMapping(WebRoutes.PRODUCTOS_ELIMINAR)
+    public String borrar(@RequestParam Integer id, Model model) {
+        deleteProductoService.deleteById(new ProductoId(id));
+        return ThymView.PRODUCT_DELETED.getPath();
+    }
+
     //Listado de Productos http://localhost:8082/web/productos/pdf
     @GetMapping(WebRoutes.PRODUCTOS_PDF)
     public void exportarPDF(HttpServletResponse response) throws Exception {
@@ -91,7 +114,7 @@ public class ProductoViewController {
         renderer.setDocumentFromString(htmlContent); //Le paso además donde están los archivos css (ruta a la carpeta static)
         renderer.layout();
         renderer.createPDF(outputStream);
-        
+
         outputStream.close();
 
 

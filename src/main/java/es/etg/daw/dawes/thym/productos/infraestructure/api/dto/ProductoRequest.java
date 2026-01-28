@@ -10,6 +10,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class ProductoRequest {
 
+    private Integer id;
     private String nombre;
     private Double precio;
     private int categoriaId;

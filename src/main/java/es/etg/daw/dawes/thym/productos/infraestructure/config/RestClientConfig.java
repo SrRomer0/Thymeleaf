@@ -6,7 +6,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 
 import es.etg.daw.dawes.thym.productos.application.service.CreateProductoService;
+import es.etg.daw.dawes.thym.productos.application.service.DeleteProductoService;
 import es.etg.daw.dawes.thym.productos.application.usecase.CreateProductoUseCase;
+import es.etg.daw.dawes.thym.productos.application.usecase.DeleteProductoUseCase;
 import es.etg.daw.dawes.thym.productos.infraestructure.api.RestClientProductoAdapter;
 import lombok.RequiredArgsConstructor;
 
@@ -33,5 +35,15 @@ public class RestClientConfig {
     @Bean
     public CreateProductoService createProductoService() {
         return new CreateProductoService(createProductoUseCase());
+    }
+
+    @Bean
+    public DeleteProductoUseCase deleteProductoUseCase() {
+        return new DeleteProductoUseCase(new RestClientProductoAdapter(productoRestClient()));
+    }
+
+    @Bean
+    public DeleteProductoService deleteProductoService() {
+        return new DeleteProductoService(deleteProductoUseCase());
     }
 }

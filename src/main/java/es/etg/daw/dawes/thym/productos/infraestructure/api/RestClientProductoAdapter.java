@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -45,13 +46,24 @@ public class RestClientProductoAdapter implements ProductoRepository {
 
     @Override
     public Optional<Producto> getById(ProductoId id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getById'");
+        ProductoResponse response = restClient.get()
+        .uri("/{id}", id.getValue())
+        .retrieve()
+        .body(new ParameterizedTypeReference<ProductoResponse>(){});
+
+    return Optional.ofNullable(ProductoMapper.toDomain(response));
     }
 
     @Override
     public void deleteById(ProductoId id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deteteById'");
+        ResponseEntity<Void> response = restClient.delete()
+        .uri("/{id}", id.getValue())
+        .retrieve()
+        .toBodilessEntity();
+
+        if (!response.getStatusCode().is2xxSuccessful()) {
+            throw new RuntimeException("Error al borrar producto " + id);
+        }
     }
+    
 }
